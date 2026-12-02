@@ -3,13 +3,13 @@ class Solution {
         ArrayList<int[]> list = new ArrayList<>();
 
         int i = 0;
+        while(i < intervals.length && intervals[i][1] < newInterval[0]){
+            list.add(intervals[i]);
+            i++;
+        }
         boolean check = false;
         while(i < intervals.length){
-            if(intervals[i][1] < newInterval[0]){
-                list.add(intervals[i]);
-                i++;
-            }
-            else if(intervals[i][0] > newInterval[1]){
+            if(intervals[i][0] > newInterval[1]){
                 list.add(newInterval);
                 check = true;
                 break;
