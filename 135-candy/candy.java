@@ -8,13 +8,12 @@ class Solution {
             if(ratings[i] > ratings[i-1])candy[i] = candy[i - 1] + 1;
             else candy[i]++;
         }
+        int ans = candy[n-1];
 
         for(int i = n - 2; i >= 0 ; i--){
             if(ratings[i] > ratings[i+1])candy[i] = Math.max(candy[i] , candy[i + 1] + 1);
+            ans += candy[i];
         }
-
-        int ans = 0;
-        for(int num : candy)ans += num;
 
         return ans;
 
