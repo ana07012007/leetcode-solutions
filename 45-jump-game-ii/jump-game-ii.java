@@ -1,30 +1,21 @@
 class Solution {
     public int jump(int[] nums) {
         if(nums.length == 1)return 0;
-        
-        int ans = 1;
-        int max = nums[0];
-        int index = nums[0];
+        int l = 0;
+        int r = nums[0];
+        int n = nums.length ;
+        int jump = 0;
 
-        for(int i = 1 ; i < nums.length ; i++){
-            if(max >= nums.length -1){
-                return ans ;
+        while(r < n - 1){
+            int far = 0;
+            for(int i = l; i <= r ; i++){
+                far = Math.max(far , i + nums[i]);
             }
-
-            max = Math.max(max , nums[i] + i);
-            if(max >= nums.length -1){
-                return ans + 1;
-            }
-            
-            if(index == i){
-                ans++;
-                index = max;
-                
-            }
-            
-            
+            l = r + 1;
+            r = far;
+            jump++;
         }
 
-        return ans ;
+        return jump + 1;
     }
 }
