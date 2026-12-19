@@ -6,8 +6,7 @@ class Solution {
 
         while(r < s.length()){
             if(map.containsKey(s.charAt(r))){
-                int temp = map.get(s.charAt(r));
-                while(l <= temp){map.remove(s.charAt(l));l++;}
+                l = Math.max(l , map.get(s.charAt(r)) + 1);
             }
             
             map.put(s.charAt(r) , r);
