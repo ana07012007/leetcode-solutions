@@ -1,7 +1,7 @@
 class Solution {
     public int maxScore(int[] cardPoints, int k) {
         int n = cardPoints.length - 1;
-        int l = k - 1;
+        int r = n;
         int lsum = 0;
         int rsum = 0;
         int max = Integer.MIN_VALUE;
@@ -10,9 +10,9 @@ class Solution {
 
         max = Math.max(max , lsum);
 
-        for(int i = n ; i > n - k ; i--){
-            rsum += cardPoints[i];
-            lsum -= cardPoints[l--];
+        for(int i = k - 1 ; i >= 0 ; i--){
+            rsum += cardPoints[r--];
+            lsum -= cardPoints[i];
 
             max = Math.max(max , lsum + rsum);
         }
