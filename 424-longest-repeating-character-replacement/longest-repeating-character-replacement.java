@@ -11,12 +11,10 @@ class Solution {
             int diff = r - l + 1 - max;
             
             if(diff <= k)ans = Math.max(ans , r - l + 1);
-            while(diff > k){
+            if(diff > k){
                 arr[s.charAt(l) - 'A']--;
                 max = 0;
-                for(int num : arr)max = Math.max(max , num);
                 l++;
-                diff = r - l + 1 - max;
             }
 
             r++;
