@@ -11,9 +11,9 @@ class Solution {
             int diff = r - l + 1 - max;
             
             if(diff <= k)ans = Math.max(ans , r - l + 1);
-            if(diff > k){
+            while( r - l + 1 - max > k){
                 arr[s.charAt(l) - 'A']--;
-                max = 0;
+                
                 l++;
             }
 
