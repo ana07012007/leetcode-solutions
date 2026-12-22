@@ -39,14 +39,6 @@ class Solution {
             r++;
         }
 
-        if(count == t.length()){
-            if(r - l + 1 <= minlen){
-                minlen = r - l + 1;
-                startIndex = l;
-                check = true;
-            }
-        }
-
         if(check)return s.substring(startIndex , startIndex + minlen);
         return "";
     }
